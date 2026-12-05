@@ -48,7 +48,8 @@ export default function StravaPanel() {
       const result = await api("/api/strava/sync", jsonRequest("POST", {}));
       setStatus(result);
       toast(`Strava: ${describe(result.imported)}`);
-      if (result.imported.created) reload();
+      // Even with no new workouts, a sync refreshes shoe mileage, zones and workout details.
+      reload();
     } catch (e) {
       toast(e.message, true);
       load();
